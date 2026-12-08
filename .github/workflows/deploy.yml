@@ -1,0 +1,77 @@
+name: Validate and Deploy Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [submissions-updated]
+  schedule:
+    # Periodic sync with SalmonAI99/moonBench-submissions
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned ProgramBench toolchain
+        run: python -m pip install -r requirements.txt
+
+      - name: Test submission compatibility
+        run: python -m unittest discover -s tests -v
+
+      - name: Checkout submissions registry (SalmonAI99/moonBench-submissions)
+        uses: actions/checkout@v4
+        with:
+          repository: SalmonAI99/moonBench-submissions
+          path: _registry
+
+      - name: Resolve submissions directory
+        id: reg
+        run: |
+          if [ -d "_registry/submissions" ]; then
+            echo "dir=_registry/submissions" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Registry checkout is missing submissions/"
+            exit 1
+          fi
+
+      - name: Validate submissions
+        run: python3 scripts/validate_submissions.py "${{ steps.reg.outputs.dir }}"
+
+      - name: Build static site
+        run: python3 scripts/build_site.py --submissions-dir "${{ steps.reg.outputs.dir }}" --out dist
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

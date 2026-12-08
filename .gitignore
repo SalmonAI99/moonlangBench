@@ -5,4 +5,10 @@ package.json
 package-lock.json
 programbench-js-analysis/
 programbench-site/
+programbench-viewer/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
 

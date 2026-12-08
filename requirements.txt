@@ -1,0 +1,2 @@
+# Exact source used for the submission protocol, task catalog and scoring.
+programbench @ git+https://github.com/facebookresearch/ProgramBench.git@895f65916bc5ba34a915d36da321fde0301125ad
