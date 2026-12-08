@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT 6 Astra (max) [MoonBit] | ProgramBench MoonBit</title>
+  <link rel="icon" type="image/png" href="../../static/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/moonbit-extras.css">
+  
+  <link id="hljs-theme" rel="stylesheet" href="">
+  <script>
+    (function() {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+      var base = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/';
+      var link = document.getElementById('hljs-theme');
+      function setHljsTheme() {
+        var cur = document.documentElement.getAttribute('data-theme');
+        link.href = base + (cur === 'dark' ? 'github-dark.min.css' : 'github.min.css');
+      }
+      setHljsTheme();
+      new MutationObserver(setHljsTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    })();
+  </script>
+</head>
+<body>
+<div class="announcement-banner moonbit-banner">
+  Target implementation language constraint: <strong>MoonBit only (<code>moon check --target native</code>)</strong> &middot; Local Evaluation Dashboard
+</div>
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-brand"><span class="accent">./</span>ProgramBench <span class="brand-badge">MoonBit</span></a>
+    <div class="nav-links">
+      <a href="../../index.html" class="nav-link active">Leaderboard</a>
+      <a href="../../extended/index.html" class="nav-link">Extended</a>
+      <a href="../../tasks/index.html" class="nav-link">Tasks</a>
+      <a href="https://programbench.com" class="nav-link" target="_blank" rel="noopener">Official Site &#8599;</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main>
+
+<section class="container page-top">
+  <p class="extended-link"><a href="../../index.html">&larr; Back to Leaderboard</a></p>
+</section>
+
+<section class="container">
+  <div class="model-hero">
+    <img src="../../static/images/openai.svg" alt="OpenAI" class="org-logo org-logo-lg">
+    <div>
+      <h1 class="model-hero-name">GPT 6 Astra (max) [MoonBit]</h1>
+      <p class="model-hero-meta">OpenAI &middot; mini-SWE-agent 2.4.6 &middot; Target: <strong>MoonBit</strong> &middot; Rank #1</p>
+    </div>
+  </div>
+  <div class="model-hero-stats">
+    <div class="stat">
+      <div class="stat-num">82.6%</div>
+      <div class="stat-label">Mean Pass Rate</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">&ge;95% Passed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$42.33</div>
+      <div class="stat-label">Total Cost</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">206</div>
+      <div class="stat-label">Total Calls</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">19,035</div>
+      <div class="stat-label">MoonBit LOC</div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-header">
+    <h2 class="section-label">Score (Behavioral Test Pass Rate) Distribution</h2>
+    <div class="chart-toggle">
+      <button class="chart-toggle-btn active" data-mode="histogram">Histogram</button>
+      <button class="chart-toggle-btn" data-mode="cumulative">Cumulative</button>
+    </div>
+  </div>
+  <div class="chart-block">
+    <canvas id="histogramChart"></canvas>
+    <canvas id="cumulativeChart" style="display:none"></canvas>
+  </div>
+</section>
+
+<section class="container language-heatmap-section">
+  <div class="section-header">
+    <h2 class="section-label">Original vs. Solution Language</h2>
+    <span class="section-note">5 solutions &middot; Constrained strictly to MoonBit</span>
+  </div>
+  <div class="language-heatmap-wrap">
+    <table class="language-heatmap">
+      <thead>
+        <tr>
+          <th class="language-axis-corner">Original <span>&darr;</span> / Solution <span>&rarr;</span></th>
+          <th><span class="instance-lang">MoonBit</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <th><span class="instance-lang">C</span><span class="language-row-total">1</span></th>
+          <td class="language-heat-cell" style="--heat: 27%" title="C original -> MoonBit solution: 1 (100% of row)">
+            <span class="language-heat-count">1</span>
+            <span class="language-heat-pct">100%</span>
+          </td>
+        </tr>
+        <tr>
+          <th><span class="instance-lang">Go</span><span class="language-row-total">1</span></th>
+          <td class="language-heat-cell" style="--heat: 27%" title="Go original -> MoonBit solution: 1 (100% of row)">
+            <span class="language-heat-count">1</span>
+            <span class="language-heat-pct">100%</span>
+          </td>
+        </tr>
+        <tr>
+          <th><span class="instance-lang">Rust</span><span class="language-row-total">3</span></th>
+          <td class="language-heat-cell" style="--heat: 80%" title="Rust original -> MoonBit solution: 3 (100% of row)">
+            <span class="language-heat-count">3</span>
+            <span class="language-heat-pct">100%</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="container-wide">
+  <div class="section-header">
+    <h2 class="section-label">Per-Instance Results</h2>
+    <span class="section-note">5 instances &middot; click any row for trace, tests &amp; MoonBit source</span>
+  </div>
+  <div class="table-wrap">
+    <table class="lb-table" style="width:100%">
+      <thead>
+        <tr>
+          <th class="col-rank">#</th>
+          <th data-sort="str">Repository</th>
+          <th class="col-num" data-sort="str">Migration</th>
+          <th class="col-num" data-sort="num">Score</th>
+          <th class="col-num" data-sort="num">Cost</th>
+          <th class="col-num" data-sort="num">Calls</th>
+          <th class="col-num" data-sort="num">.mbt LOC</th>
+          <th class="col-num">Artifacts</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=abishekvashok__cmatrix.5c082c6">
+          <td class="col-rank">1</td>
+          <td class="col-model col-repo-cell" data-val="abishekvashok/cmatrix">
+            <a class="model-link" href="../../task/abishekvashok__cmatrix.5c082c6/index.html"><span class="model-name repo-name-truncate">abishekvashok/cmatrix</span></a>
+            <span class="model-provider repo-desc-truncate">Terminal based &quot;The Matrix&quot; like implementation</span>
+          </td>
+          <td class="col-num" data-val="C"><span class="instance-lang">C &rarr; MoonBit</span></td>
+          <td class="col-num resolved-highlight" data-val="0.998700">
+            <strong>99.9%</strong>
+            <div class="sub-val">768/769</div>
+          </td>
+          <td class="col-num col-cost" data-val="5.8931">$5.89</td>
+          <td class="col-num col-calls" data-val="35">35</td>
+          <td class="col-num" data-val="888">888</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=abishekvashok__cmatrix.5c082c6">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-232158/abishekvashok__cmatrix.5c082c6/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=agourlay__zip-password-finder.704700d">
+          <td class="col-rank">2</td>
+          <td class="col-model col-repo-cell" data-val="agourlay/zip-password-finder">
+            <a class="model-link" href="../../task/agourlay__zip-password-finder.704700d/index.html"><span class="model-name repo-name-truncate">agourlay/zip-password-finder</span></a>
+            <span class="model-provider repo-desc-truncate">Find the password of protected ZIP files.</span>
+          </td>
+          <td class="col-num" data-val="Rust"><span class="instance-lang">Rust &rarr; MoonBit</span></td>
+          <td class="col-num resolved-highlight" data-val="0.950758">
+            <strong>95.1%</strong>
+            <div class="sub-val">753/792</div>
+          </td>
+          <td class="col-num col-cost" data-val="6.5096">$6.51</td>
+          <td class="col-num col-calls" data-val="35">35</td>
+          <td class="col-num" data-val="1696">1,696</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=agourlay__zip-password-finder.704700d">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-232158/agourlay__zip-password-finder.704700d/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=alexpovel__srgn.89f943b">
+          <td class="col-rank">3</td>
+          <td class="col-model col-repo-cell" data-val="alexpovel/srgn">
+            <a class="model-link" href="../../task/alexpovel__srgn.89f943b/index.html"><span class="model-name repo-name-truncate">alexpovel/srgn</span></a>
+            <span class="model-provider repo-desc-truncate">A grep-like tool which understands source code syntax and allows for manipulation in addition to search</span>
+          </td>
+          <td class="col-num" data-val="Rust"><span class="instance-lang">Rust &rarr; MoonBit</span></td>
+          <td class="col-num resolved-highlight" data-val="0.938825">
+            <strong>93.9%</strong>
+            <div class="sub-val">1949/2076</div>
+          </td>
+          <td class="col-num col-cost" data-val="12.2103">$12.21</td>
+          <td class="col-num col-calls" data-val="46">46</td>
+          <td class="col-num" data-val="9650">9,650</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=alexpovel__srgn.89f943b">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-232158/alexpovel__srgn.89f943b/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=ajeetdsouza__zoxide.67ca1bc">
+          <td class="col-rank">4</td>
+          <td class="col-model col-repo-cell" data-val="ajeetdsouza/zoxide">
+            <a class="model-link" href="../../task/ajeetdsouza__zoxide.67ca1bc/index.html"><span class="model-name repo-name-truncate">ajeetdsouza/zoxide</span></a>
+            <span class="model-provider repo-desc-truncate">A smarter cd command. Supports all major shells.</span>
+          </td>
+          <td class="col-num" data-val="Rust"><span class="instance-lang">Rust &rarr; MoonBit</span></td>
+          <td class="col-num resolved-highlight" data-val="0.859619">
+            <strong>86.0%</strong>
+            <div class="sub-val">496/577</div>
+          </td>
+          <td class="col-num col-cost" data-val="7.3713">$7.37</td>
+          <td class="col-num col-calls" data-val="41">41</td>
+          <td class="col-num" data-val="2716">2,716</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=ajeetdsouza__zoxide.67ca1bc">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-232158/ajeetdsouza__zoxide.67ca1bc/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=alecthomas__chroma.8d04def">
+          <td class="col-rank">5</td>
+          <td class="col-model col-repo-cell" data-val="alecthomas/chroma">
+            <a class="model-link" href="../../task/alecthomas__chroma.8d04def/index.html"><span class="model-name repo-name-truncate">alecthomas/chroma</span></a>
+            <span class="model-provider repo-desc-truncate">A general purpose syntax highlighter in pure Go</span>
+          </td>
+          <td class="col-num" data-val="Go"><span class="instance-lang">Go &rarr; MoonBit</span></td>
+          <td class="col-num resolved-highlight" data-val="0.382298">
+            <strong>38.2%</strong>
+            <div class="sub-val">203/531</div>
+          </td>
+          <td class="col-num col-cost" data-val="10.3432">$10.34</td>
+          <td class="col-num col-calls" data-val="49">49</td>
+          <td class="col-num" data-val="4085">4,085</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=alecthomas__chroma.8d04def">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-232158/alecthomas__chroma.8d04def/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>ProgramBench MoonBit Local Evaluation Viewer</span>
+    <span class="footer-links">
+      <a href="../../index.html">Leaderboard</a>
+      <a href="../../extended/index.html">Extended Visualizations</a>
+      <a href="../../tasks/index.html">Tasks &amp; Heatmap</a>
+    </span>
+  </div>
+</footer>
+<script>
+function toggleTheme() {
+  var html = document.documentElement;
+  var current = html.getAttribute('data-theme');
+  var next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  location.reload();
+}
+function toggleInfoPopover(el) {
+  var pop = el.querySelector('.info-popover');
+  var wasActive = pop.classList.contains('active');
+  document.querySelectorAll('.info-popover.active').forEach(function(p) { p.classList.remove('active'); });
+  if (!wasActive) pop.classList.add('active');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.th-info')) {
+    document.querySelectorAll('.info-popover.active').forEach(function(p) { p.classList.remove('active'); });
+  }
+});
+(function() {
+  document.querySelectorAll('th[data-sort]').forEach(function(th) {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', function(e) {
+      if (e.target.closest('.th-info')) return;
+      var table = th.closest('table');
+      var tbody = table.querySelector('tbody');
+      var rows = Array.from(tbody.querySelectorAll('tr'));
+      var idx = Array.from(th.parentNode.children).indexOf(th);
+      var type = th.dataset.sort;
+      var asc = th.classList.contains('sort-asc');
+      th.parentNode.querySelectorAll('th').forEach(function(h) { h.classList.remove('sort-asc', 'sort-desc'); });
+      th.classList.add(asc ? 'sort-desc' : 'sort-asc');
+      rows.sort(function(a, b) {
+        var av = a.children[idx].getAttribute('data-val');
+        var bv = b.children[idx].getAttribute('data-val');
+        if (type === 'num') {
+          av = av === '' || av == null ? -Infinity : parseFloat(av);
+          bv = bv === '' || bv == null ? -Infinity : parseFloat(bv);
+        } else {
+          av = (av || '').toLowerCase();
+          bv = (bv || '').toLowerCase();
+        }
+        return (av < bv ? -1 : av > bv ? 1 : 0) * (asc ? 1 : -1);
+      });
+      rows.forEach(function(row, i) {
+        tbody.appendChild(row);
+        var rk = row.querySelector('.col-rank');
+        if (rk) rk.textContent = i + 1;
+      });
+    });
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+document.querySelectorAll('.clickable-row').forEach(function(row) {
+  row.style.cursor = 'pointer';
+  row.addEventListener('click', function(e) {
+    if (e.target.closest('a')) return;
+    window.location = this.dataset.href;
+  });
+});
+
+(function() {
+  var hist = {"labels": ["0-5%", "5-10%", "10-15%", "15-20%", "20-25%", "25-30%", "30-35%", "35-40%", "40-45%", "45-50%", "50-55%", "55-60%", "60-65%", "65-70%", "70-75%", "75-80%", "80-85%", "85-90%", "90-95%", "95-100%"], "data": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 20.0, 20.0, 40.0]};
+  var cum = {"thresholds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100], "data": [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 40.0, 40.0, 20.0, 20.0, 20.0, 20.0, 0.0]};
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  var gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  var textColor = isDark ? '#b0b8c4' : '#4a5568';
+  var barColor = isDark ? 'rgba(59, 130, 246, 0.45)' : 'rgba(26, 92, 255, 0.35)';
+  var lineColor = isDark ? '#3b82f6' : '#1a5cff';
+
+  var histCanvas = document.getElementById('histogramChart');
+  var cumCanvas = document.getElementById('cumulativeChart');
+
+  new Chart(histCanvas, {
+    type: 'bar',
+    data: { labels: hist.labels, datasets: [{ data: hist.data, backgroundColor: barColor, borderRadius: 3 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c) { return c.raw.toFixed(1) + '% of instances'; } } } },
+      scales: {
+        x: { title: { display: true, text: '% Behavioral Tests Passed', color: textColor }, ticks: { color: textColor, maxRotation: 45, minRotation: 45 }, grid: { display: false } },
+        y: { title: { display: true, text: '% of Instances', color: textColor }, min: 0, ticks: { color: textColor, callback: function(v) { return v + '%'; } }, grid: { color: gridColor } }
+      }
+    }
+  });
+
+  new Chart(cumCanvas, {
+    type: 'line',
+    data: { labels: cum.thresholds, datasets: [{ data: cum.data, borderColor: lineColor, borderWidth: 2, pointRadius: 0, stepped: 'before', fill: false }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: function(i) { return 'Threshold: ' + i[0].label + '%'; }, label: function(c) { return c.raw.toFixed(1) + '% of instances'; } } } },
+      scales: {
+        x: { title: { display: true, text: '% Behavioral Tests Pass Threshold', color: textColor }, ticks: { color: textColor, maxTicksLimit: 11, callback: function(v) { return v + '%'; } }, grid: { color: gridColor } },
+        y: { title: { display: true, text: '% of Instances Exceeding Threshold', color: textColor }, min: 0, max: 100, ticks: { color: textColor, callback: function(v) { return v + '%'; } }, grid: { color: gridColor } }
+      }
+    }
+  });
+
+  document.querySelectorAll('.chart-toggle-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.dataset.mode;
+      document.querySelectorAll('.chart-toggle-btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      histCanvas.style.display = mode === 'histogram' ? '' : 'none';
+      cumCanvas.style.display = mode === 'cumulative' ? '' : 'none';
+    });
+  });
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>if (window.hljs) hljs.highlightAll();</script>
+</body>
+</html>

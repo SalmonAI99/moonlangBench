@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>agourlay/zip-password-finder | ProgramBench MoonBit</title>
+  <link rel="icon" type="image/png" href="../../static/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/moonbit-extras.css">
+  
+  <link id="hljs-theme" rel="stylesheet" href="">
+  <script>
+    (function() {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+      var base = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/';
+      var link = document.getElementById('hljs-theme');
+      function setHljsTheme() {
+        var cur = document.documentElement.getAttribute('data-theme');
+        link.href = base + (cur === 'dark' ? 'github-dark.min.css' : 'github.min.css');
+      }
+      setHljsTheme();
+      new MutationObserver(setHljsTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    })();
+  </script>
+</head>
+<body>
+<div class="announcement-banner moonbit-banner">
+  Target implementation language constraint: <strong>MoonBit only (<code>moon check --target native</code>)</strong> &middot; Local Evaluation Dashboard
+</div>
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-brand"><span class="accent">./</span>ProgramBench <span class="brand-badge">MoonBit</span></a>
+    <div class="nav-links">
+      <a href="../../index.html" class="nav-link">Leaderboard</a>
+      <a href="../../extended/index.html" class="nav-link">Extended</a>
+      <a href="../../tasks/index.html" class="nav-link active">Tasks</a>
+      <a href="https://programbench.com" class="nav-link" target="_blank" rel="noopener">Official Site &#8599;</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main>
+
+<section class="container page-top">
+  <p class="extended-link"><a href="../../tasks/index.html">&larr; All tasks</a></p>
+</section>
+<section class="container">
+  <h1 class="model-hero-name">agourlay/zip-password-finder</h1>
+  <p class="model-hero-meta"><code>agourlay__zip-password-finder.704700d</code> &middot; Original: <span class="instance-lang">Rust</span> &rarr; Target: <span class="instance-lang">MoonBit</span></p>
+  <p style="margin-top:.5rem;color:var(--text-secondary)">Find the password of protected ZIP files.</p>
+</section>
+<section class="container" style="margin-top:1.5rem">
+  <div class="section-header"><h2 class="section-label">Results by Model (Score vs. Cost)</h2></div>
+  <div class="chart-block"><canvas id="taskScatter"></canvas></div>
+</section>
+<section class="container-wide" style="margin-top:2rem">
+  <div class="section-header"><h2 class="section-label">Per-Model Results</h2></div>
+  <div class="table-wrap">
+    <table class="lb-table" style="width:100%">
+      <thead>
+        <tr>
+          <th class="col-rank">#</th>
+          <th data-sort="str">Model</th>
+          <th class="col-num" data-sort="num">Score</th>
+          <th class="col-num" data-sort="num">Cost</th>
+          <th class="col-num" data-sort="num">Calls</th>
+          <th class="col-num" data-sort="num">.mbt LOC</th>
+          <th class="col-num">Artifacts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-215208&task=agourlay__zip-password-finder.704700d">
+          <td class="col-rank">1</td>
+          <td class="col-model" data-val="GPT 6 Astra [MoonBit]">
+            <img src="../../static/images/openai.svg" class="org-logo" alt="">
+            <div>
+              <a class="model-link" href="../../run/programbench-moonbit-20261207-215208/index.html"><span class="model-name">GPT 6 Astra [MoonBit]</span></a>
+              <span class="model-provider">OpenAI &middot; mini-SWE-agent 2.4.6</span>
+            </div>
+          </td>
+          <td class="col-num resolved-highlight" data-val="0.974747"><strong>97.5%</strong> <span class="sub-val">(772/792)</span></td>
+          <td class="col-num col-cost" data-val="0.9714">$0.97</td>
+          <td class="col-num col-calls" data-val="13">13</td>
+          <td class="col-num" data-val="507">507</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-215208&task=agourlay__zip-password-finder.704700d">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-215208/agourlay__zip-password-finder.704700d/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=agourlay__zip-password-finder.704700d">
+          <td class="col-rank">2</td>
+          <td class="col-model" data-val="GPT 6 Astra (max) [MoonBit]">
+            <img src="../../static/images/openai.svg" class="org-logo" alt="">
+            <div>
+              <a class="model-link" href="../../run/programbench-moonbit-20261207-232158/index.html"><span class="model-name">GPT 6 Astra (max) [MoonBit]</span></a>
+              <span class="model-provider">OpenAI &middot; mini-SWE-agent 2.4.6</span>
+            </div>
+          </td>
+          <td class="col-num resolved-highlight" data-val="0.950758"><strong>95.1%</strong> <span class="sub-val">(753/792)</span></td>
+          <td class="col-num col-cost" data-val="6.5096">$6.51</td>
+          <td class="col-num col-calls" data-val="35">35</td>
+          <td class="col-num" data-val="1696">1,696</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-232158&task=agourlay__zip-password-finder.704700d">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-232158/agourlay__zip-password-finder.704700d/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr>
+        <tr class="clickable-row" data-href="../../trace/index.html?run=programbench-moonbit-20261207-014737&task=agourlay__zip-password-finder.704700d">
+          <td class="col-rank">3</td>
+          <td class="col-model" data-val="GPT 6.1 Sol [MoonBit]">
+            <img src="../../static/images/openai.svg" class="org-logo" alt="">
+            <div>
+              <a class="model-link" href="../../run/programbench-moonbit-20261207-014737/index.html"><span class="model-name">GPT 6.1 Sol [MoonBit]</span></a>
+              <span class="model-provider">OpenAI &middot; mini-SWE-agent 2.4.6</span>
+            </div>
+          </td>
+          <td class="col-num resolved-highlight" data-val="0.935687"><strong>93.6%</strong> <span class="sub-val">(742/793)</span></td>
+          <td class="col-num col-cost" data-val="0.6908">$0.69</td>
+          <td class="col-num col-calls" data-val="38">38</td>
+          <td class="col-num" data-val="728">728</td>
+          <td class="col-num">
+            <a class="trace-link" href="../../trace/index.html?run=programbench-moonbit-20261207-014737&task=agourlay__zip-password-finder.704700d">trace &rarr;</a>
+             &middot; <a class="trace-link" href="../../data/runs/programbench-moonbit-20261207-014737/agourlay__zip-password-finder.704700d/submission.tar.gz" download>tar.gz</a>
+          </td>
+        </tr></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>ProgramBench MoonBit Local Evaluation Viewer</span>
+    <span class="footer-links">
+      <a href="../../index.html">Leaderboard</a>
+      <a href="../../extended/index.html">Extended Visualizations</a>
+      <a href="../../tasks/index.html">Tasks &amp; Heatmap</a>
+    </span>
+  </div>
+</footer>
+<script>
+function toggleTheme() {
+  var html = document.documentElement;
+  var current = html.getAttribute('data-theme');
+  var next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  location.reload();
+}
+function toggleInfoPopover(el) {
+  var pop = el.querySelector('.info-popover');
+  var wasActive = pop.classList.contains('active');
+  document.querySelectorAll('.info-popover.active').forEach(function(p) { p.classList.remove('active'); });
+  if (!wasActive) pop.classList.add('active');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.th-info')) {
+    document.querySelectorAll('.info-popover.active').forEach(function(p) { p.classList.remove('active'); });
+  }
+});
+(function() {
+  document.querySelectorAll('th[data-sort]').forEach(function(th) {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', function(e) {
+      if (e.target.closest('.th-info')) return;
+      var table = th.closest('table');
+      var tbody = table.querySelector('tbody');
+      var rows = Array.from(tbody.querySelectorAll('tr'));
+      var idx = Array.from(th.parentNode.children).indexOf(th);
+      var type = th.dataset.sort;
+      var asc = th.classList.contains('sort-asc');
+      th.parentNode.querySelectorAll('th').forEach(function(h) { h.classList.remove('sort-asc', 'sort-desc'); });
+      th.classList.add(asc ? 'sort-desc' : 'sort-asc');
+      rows.sort(function(a, b) {
+        var av = a.children[idx].getAttribute('data-val');
+        var bv = b.children[idx].getAttribute('data-val');
+        if (type === 'num') {
+          av = av === '' || av == null ? -Infinity : parseFloat(av);
+          bv = bv === '' || bv == null ? -Infinity : parseFloat(bv);
+        } else {
+          av = (av || '').toLowerCase();
+          bv = (bv || '').toLowerCase();
+        }
+        return (av < bv ? -1 : av > bv ? 1 : 0) * (asc ? 1 : -1);
+      });
+      rows.forEach(function(row, i) {
+        tbody.appendChild(row);
+        var rk = row.querySelector('.col-rank');
+        if (rk) rk.textContent = i + 1;
+      });
+    });
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+document.querySelectorAll('.clickable-row').forEach(function(row) {
+  row.style.cursor = 'pointer';
+  row.addEventListener('click', function(e) { if (!e.target.closest('a')) window.location = this.dataset.href; });
+});
+(function() {
+  var pts = [{"model": "GPT 6 Astra [MoonBit]", "slug": "programbench-moonbit-20261207-215208", "score": 0.9747474747474747, "cost": 0.971376, "calls": 13, "tokens": 6373}, {"model": "GPT 6 Astra (max) [MoonBit]", "slug": "programbench-moonbit-20261207-232158", "score": 0.9507575757575758, "cost": 6.509562000000001, "calls": 35, "tokens": 53875}, {"model": "GPT 6.1 Sol [MoonBit]", "slug": "programbench-moonbit-20261207-014737", "score": 0.935687263556116, "cost": 0.6907868, "calls": 38, "tokens": 19144}];
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  var textColor = isDark ? '#b0b8c4' : '#4a5568';
+  var gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  new Chart(document.getElementById('taskScatter'), {
+    type: 'scatter',
+    data: { datasets: [{ data: pts.map(function(p) { return { x: p.cost, y: p.score * 100, _p: p }; }), backgroundColor: '#1a5cff', pointRadius: 8, pointHoverRadius: 11 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      onClick: function(e, els) {
+        if (els.length) {
+          var p = pts[els[0].index];
+          window.location = '../../trace/index.html?run=' + encodeURIComponent(p.slug) + '&task=' + encodeURIComponent("agourlay__zip-password-finder.704700d");
+        }
+      },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c) { var p = c.raw._p; return p.model + ': ' + (p.score*100).toFixed(1) + '% ($' + p.cost.toFixed(2) + ', ' + p.calls + ' calls)'; } } } },
+      scales: {
+        x: { title: { display: true, text: 'Task Cost (USD)', color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } },
+        y: { title: { display: true, text: 'Behavioral Tests Passed (%)', color: textColor }, min: 0, max: 100, ticks: { color: textColor, callback: function(v) { return v + '%'; } }, grid: { color: gridColor } }
+      }
+    }
+  });
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>if (window.hljs) hljs.highlightAll();</script>
+</body>
+</html>

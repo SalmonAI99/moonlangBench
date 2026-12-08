@@ -1,0 +1,123 @@
+/* Supplemental styles for ProgramBench MoonBit local dashboard */
+.brand-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(236, 72, 153, 0.14);
+  color: #db2777;
+  vertical-align: middle;
+}
+[data-theme="dark"] .brand-badge {
+  background: rgba(244, 114, 182, 0.18);
+  color: #f472b6;
+}
+.hero-moonbit {
+  color: #db2777;
+}
+[data-theme="dark"] .hero-moonbit {
+  color: #f472b6;
+}
+.moonbit-banner {
+  background: linear-gradient(90deg, #1e293b 0%, #500724 100%);
+  color: #f8fafc;
+}
+.mb-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(236, 72, 153, 0.12);
+  color: #db2777;
+}
+[data-theme="dark"] .mb-pill {
+  background: rgba(244, 114, 182, 0.18);
+  color: #f472b6;
+}
+.sub-val {
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  font-weight: 400;
+}
+.mb-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.mb-card-grid .instance-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  width: auto;
+  padding: 16px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  text-decoration: none;
+  background: var(--surface, #fff);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.mb-card-grid .instance-card:hover {
+  border-color: var(--accent, #1a5cff);
+  transform: translateY(-1px);
+}
+.instance-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.instance-score-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent, #1a5cff);
+}
+.instance-repo {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text, #1a202c);
+  margin-bottom: 4px;
+}
+.instance-desc {
+  font-size: 0.83rem;
+  color: var(--text-secondary, #4a5568);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.instance-card-foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted, #64748b);
+  border-top: 1px solid var(--border, #e2e8f0);
+  padding-top: 8px;
+}
+.tv-artifacts .tv-test-group {
+  margin-bottom: 10px;
+}
+.tv-artifacts .tv-prompt-body {
+  max-height: 520px;
+  overflow: auto;
+  margin: 0;
+}
+.primary-run-row {
+  background: rgba(236, 72, 153, 0.04);
+}
+.cmp-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.cmp-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #dfe2e8);
+  background: var(--surface, #fff);
+  color: var(--text, #1a202c);
+  font-size: 0.85rem;
+}
