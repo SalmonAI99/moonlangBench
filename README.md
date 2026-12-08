@@ -52,8 +52,10 @@ python scripts/submit.py register path/to/my-run
 ```
 
 - `package` uses the upstream manifest template, preserves supported author fields,
-  and generates **only** `_stats/score.json`. It does not infer model release dates,
-  invent language compliance, extract `artifacts.json`, or generate usage metrics.
+  and generates **only** `_stats/score.json` as a statistic. It does not infer model
+  release dates, invent language compliance, or generate usage metrics.
+  Our wrapper first generates optional `artifacts.json` source previews from local
+  tarballs, before upstream uploads and removes them.
 - Scores have format `{ "instance_id": { "branch/test_name": true } }`.
   Active-branch, expected-test and ignored-test filtering uses the upstream catalog.
   Unknown tasks are skipped by packaging. Headline scores use the **full benchmark**
@@ -63,7 +65,32 @@ python scripts/submit.py register path/to/my-run
   `python scripts/submit.py recombine path/to/my-run` reverses the split.
 - Optional cost/calls/tokens stats are submitter-produced flat instance maps. Keep
   their reproducible scripts in `_scripts/`. `artifacts.json` is an optional viewer
-  extension, **not** an upstream-required artifact.
+  extension, **not** an upstream-required artifact. It stays in the public submission
+  repo, not the registry or HuggingFace, and is fetched at the pinned commit.
+
+### Artifact source previews
+
+`package` automatically creates previews before uploading local tarballs. To generate
+previews separately for an existing run:
+
+```sh
+python scripts/artifact_preview.py path/to/my-run
+```
+
+Publish the new `artifacts.json` files and register the new commit to expose them on
+Pages. If the archive was already uploaded, restore it locally first (the preview
+command does not download remote pointers). Existing previews are preserved when
+no local tarball is present. Review preview contents before publishing: selected
+source and configuration files become public; this is not a secret scanner.
+
+Previews include UTF-8 source, MoonBit manifests, and selected text/config files.
+They omit binaries, links, hidden/cache paths, unsafe paths, and files over 80 KB.
+Each archive is limited to 1 MB of preview text, 2,000 members and 32 MB of
+decompressed scanning. Line counts cover previewed text only. The original archive
+is never changed or extracted; full contents remain available through its download
+link. Invalid archives stop preview generation rather than publishing misleading data.
+
+### Publication and verification
 - `publish --dry-run` previews publication. Without `gh`, use `--remote <url>`.
 - `register` runs Tier-0 before opening a PR. It uses a public source repo and an
   exact commit SHA; publish all changes first. With `gh`, maintainers use a branch

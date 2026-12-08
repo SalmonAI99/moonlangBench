@@ -40,6 +40,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from yaml import safe_load as load_yaml
 from programbench.submission import benchmark_instances, test_results_map
+from artifact_preview import inspect_tarball
 
 # Known metadata for ProgramBench tasks (fallback parses owner__repo.sha)
 KNOWN_TASKS: dict[str, dict[str, str]] = {
@@ -216,78 +217,6 @@ def extract_traj_metrics(traj: dict[str, Any]) -> dict[str, Any]:
         "created_ts": created_ts,
         "system_prompt": system_prompt,
         "instance_prompt": instance_prompt,
-    }
-
-
-def inspect_tarball(tar_path: Path, max_preview_bytes: int = 80_000) -> dict[str, Any]:
-    """Inspect submission.tar.gz: list source files, count MoonBit/C/etc lines, and cache previews."""
-    if not tar_path.exists():
-        return {"exists": False, "size": 0, "files": [], "lang_lines": {}, "solution_language": "MoonBit"}
-
-    lang_lines: dict[str, int] = {}
-    files_manifest: list[dict[str, Any]] = []
-    skipped_dirs = {".git", ".observations", "observations", "_build", "target", ".mooncakes"}
-    skipped_files = {".gitignore", ".gitattributes", ".gitmodules", ".gitkeep"}
-
-    with tarfile.open(tar_path, "r:gz") as tf:
-        members = [m for m in tf.getmembers() if m.isfile()]
-        for m in sorted(members, key=lambda x: x.name):
-            rel = re.sub(r"^(?:\./)+", "", m.name).lstrip("/")
-            if not rel:
-                continue
-            parts = rel.split("/")
-            base = parts[-1]
-            is_aux = any(p in skipped_dirs for p in parts[:-1]) or base in skipped_files or base.startswith(".git")
-            ext = os.path.splitext(base)[1].lower()
-            is_moon_meta = base in {"moon.pkg", "moon.mod", "moon.mod.json", "moon.pkg.json", "compile.sh", "Makefile"}
-
-            preview: str | None = None
-            lines_count = 0
-            if not is_aux and (ext in TEXT_EXTENSIONS or is_moon_meta):
-                try:
-                    raw = tf.extractfile(m).read(max_preview_bytes + 1)
-                    if b"\x00" not in raw[:2048]:
-                        truncated = len(raw) > max_preview_bytes
-                        text = raw[:max_preview_bytes].decode("utf-8", errors="replace")
-                        lines_count = text.count("\n") + (1 if text and not text.endswith("\n") else 0)
-                        if ext in EXT_TO_LANG:
-                            lang = EXT_TO_LANG[ext]
-                            lang_lines[lang] = lang_lines.get(lang, 0) + lines_count
-                        preview = text + ("\n\n/* ... truncated at 80 KB; download submission.tar.gz for full file ... */" if truncated else "")
-                except Exception:
-                    pass
-
-            if not is_aux:
-                files_manifest.append({
-                    "path": rel,
-                    "size": m.size,
-                    "lines": lines_count,
-                    "lang": "MoonBit" if is_moon_meta and base.startswith("moon.") else EXT_TO_LANG.get(ext, "Shell" if base == "compile.sh" else "Other"),
-                    "preview": preview,
-                })
-
-    # Prioritize MoonBit files first in display order
-    def sort_key(f: dict[str, Any]) -> tuple[int, str]:
-        p = f["path"]
-        if p in {"compile.sh", "moon.mod", "moon.mod.json", "moon.pkg", "moon.pkg.json"}:
-            return (0, p)
-        if p.endswith(".mbt") or p.endswith(".mbti"):
-            return (1, p)
-        if p.endswith(".c") or p.endswith(".h"):
-            return (2, p)
-        return (3, p)
-
-    files_manifest.sort(key=sort_key)
-
-    return {
-        "exists": True,
-        "size": tar_path.stat().st_size,
-        "file_count": len(files_manifest),
-        "mbt_files": sum(1 for f in files_manifest if f["path"].endswith(".mbt")),
-        "mbt_lines": lang_lines.get("MoonBit", 0),
-        "lang_lines": lang_lines,
-        "solution_language": "MoonBit",
-        "files": files_manifest,
     }
 
 
@@ -1633,7 +1562,13 @@ upstream task catalog; unattempted tasks count as zero in headline scores.</p>
 The split is lossless; <code>python scripts/submit.py recombine path/to/my-run</code> reverses it.</p>
 <p>Cost/calls/tokens stats and reproducible scripts are optional, submitter-provided
 instance maps in <code>_stats/</code> and scripts in <code>_scripts/</code>.
-Packaging does not generate them or the optional viewer extension <code>artifacts.json</code>.</p>
+Packaging does not generate usage metrics. Our wrapper generates the optional viewer extension
+<code>artifacts.json</code> from local tarballs before upload. Previews stay in the public submission
+repo and load at the pinned commit. They include selected UTF-8 source/config files, not binaries,
+links, hidden/cache paths or files over 80 KB; total preview text is limited to 1 MB, with
+2,000 members and 32 MB of decompressed scanning per archive. Counts cover previewed text only.
+You can also run <code>python scripts/artifact_preview.py path/to/my-run</code> before publishing.
+Review previews for secrets before making them public.</p>
 <h2>Verification and registration</h2>
 <p>Tier-0 recomputes tests from evals. <code>verify --tier1</code> resolves artifacts
 and re-runs evaluation in Docker. MoonBit-only compliance requires separate review.</p>

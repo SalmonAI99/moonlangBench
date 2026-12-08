@@ -487,7 +487,7 @@
   }
 
   function artifactsHtml(art, tarUrl) {
-    if (!art || !art.exists) return '<div class="tv-note">No submission archive attached for this task.</div>';
+    if (!art || !art.exists) return '<div class="tv-note">No source preview available. <a href="' + esc(tarUrl) + '" target="_blank" rel="noopener">Download submission archive</a> (if supplied).</div>';
     var langs = Object.keys(art.lang_lines || {}).map(function (k) {
       return '<span class="tv-chip">' + esc(k) + ': ' + fmtNum(art.lang_lines[k]) + ' LOC</span>';
     }).join(' ');
@@ -509,7 +509,10 @@
         body + '</details>';
     }).join('');
 
-    return head + filesHtml;
+    var notice = '<div class="tv-note">Previewed text files only; line counts are not full-repository statistics. Binaries, links, hidden/cache paths and oversized files are omitted.' +
+      (art.limited ? ' Preview scan or size limit reached.' : '') +
+      ' Download the original archive for the complete submission.</div>';
+    return head + notice + (filesHtml || '<div class="tv-note">No eligible text files found.</div>');
   }
 
   function promptHtml(traj) {
@@ -636,33 +639,22 @@
           .then(function (ev) { document.getElementById('tvTests').innerHTML = testsHtml(ev, ev ? null : 'not found'); })
           .catch(function (e) { document.getElementById('tvTests').innerHTML = testsHtml(null, e.message); });
 
-        // Resolve external submission.tar.gz.url pointer (e.g. HuggingFace dataset) just like ProgramBench
-        fetch(tarUrlPointer).then(function (r) { return r.ok ? r.text() : null; })
-          .then(function (txt) {
-            var resolved = txt && txt.trim();
-            if (!resolved || !/^https?:\/\//.test(resolved)) return;
-            var link = document.getElementById('tvTarball');
-            if (link) {
-              link.href = resolved;
-              link.removeAttribute('download');
-              link.target = '_blank';
-              link.rel = 'noopener';
-            }
-          }).catch(function () {});
-
-        fetch(artUrl).then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (art) {
-            var resolvedTar = (art && art.download_url) ? art.download_url : tarUrl;
-            var link = document.getElementById('tvTarball');
-            if (link && art && art.download_url) {
-              link.href = art.download_url;
-              link.removeAttribute('download');
-              link.target = '_blank';
-              link.rel = 'noopener';
-            }
-            document.getElementById('tvArtifacts').innerHTML = artifactsHtml(art, resolvedTar);
-          })
-          .catch(function () { document.getElementById('tvArtifacts').innerHTML = '<div class="tv-note">No artifacts manifest available.</div>'; });
+        // Resolve once for both download links, avoiding a race with the preview.
+        Promise.all([
+          fetch(tarUrlPointer).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; }),
+          fetch(artUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        ]).then(function (values) {
+          var pointer = values[0] && values[0].trim();
+          var resolvedTar = pointer && /^https?:\/\//i.test(pointer) ? pointer : tarUrl;
+          var link = document.getElementById('tvTarball');
+          if (link) {
+            link.href = resolvedTar;
+            link.removeAttribute('download');
+            link.target = '_blank';
+            link.rel = 'noopener';
+          }
+          document.getElementById('tvArtifacts').innerHTML = artifactsHtml(values[1], resolvedTar);
+        });
       }).catch(function (err) {
         fail('Could not load trajectory.', err.message);
       });

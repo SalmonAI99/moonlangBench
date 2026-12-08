@@ -132,6 +132,25 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(clone_calls[0].args[4],
                          'https://github.com/contributor/moonBench-submissions')
 
+    def test_registration_rejects_submission_branch_as_default(self):
+        import submit
+        from types import SimpleNamespace
+        entry = self.entry()
+        (entry / '.git').mkdir()
+        plan = SimpleNamespace(commit='a' * 40, branch='add-run')
+        def git(cwd, *args):
+            if args == ('rev-parse', 'HEAD'):
+                return 'a' * 40
+            if args == ('branch', '--show-current'):
+                return 'add-run'
+            return ''
+        with patch('programbench.register.build_plan', return_value=plan), \
+             patch('programbench.register._git', side_effect=git) as git_mock, \
+             patch.object(submit.shutil, 'which', return_value=None):
+            with self.assertRaisesRegex(ValueError, 'separate base branch'):
+                submit.register_submission(entry, submit.DEFAULT_REGISTRY_URL)
+        self.assertFalse(any(c.args[1] == 'push' for c in git_mock.call_args_list))
+
     def test_bad_yaml_is_reported(self):
         entry = self.entry()
         (entry / "submission.yaml").write_text("system: [broken")

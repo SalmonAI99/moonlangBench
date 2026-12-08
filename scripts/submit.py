@@ -46,6 +46,14 @@ def register_submission(submission_dir, registry, source=None, commit=None):
         clone_url = f"https://github.com/{login}/{slug.split('/')[-1]}"
         head = f"{login}:{plan.branch}"
     _git(clone.parent, "clone", "--depth", "1", clone_url, str(clone))
+    base_branch = _git(clone, "branch", "--show-current")
+    if base_branch == plan.branch:
+        raise ValueError(
+            f"Registry default branch is {plan.branch!r}, the submission branch itself. "
+            "A PR needs a separate base branch. Ask the registry owner to create/set "
+            "a main branch before registering again. "
+            f"Existing clone retained at {clone}; no remote changes made."
+        )
     _git(clone, "checkout", "-b", plan.branch)
     write_entry(plan, submission_dir, clone)
     _git(clone, "add", f"submissions/{plan.submission_id}")
@@ -58,15 +66,35 @@ def register_submission(submission_dir, registry, source=None, commit=None):
     return RegisterResult(plan, url, None)
 
 
+def package_with_previews(run_dir, upload_to=None, overwrite=False):
+    from artifact_preview import generate_previews
+    # Upstream may delete local tarballs after upload, so preview them first.
+    generate_previews(run_dir)
+    return _upstream_package_run(run_dir, upload_to=upload_to, overwrite=overwrite)
+
+
+_upstream_package_run = None
+
+
 def main():
     try:
         from programbench.cli.submit import app
         import programbench.register as registration
     except ImportError as exc:
         raise SystemExit("Install the pinned toolchain: python3 -m pip install -r requirements.txt") from exc
+    import programbench.package as packaging
+    global _upstream_package_run
+    _upstream_package_run = packaging.package_run
+    packaging.package_run = package_with_previews
     registration.REGISTRY_DEFAULT = DEFAULT_REGISTRY_URL
     registration.register_submission = register_submission
-    app()
+    try:
+        app()
+    except subprocess.CalledProcessError as exc:
+        detail = (exc.stderr or exc.stdout or "No diagnostic output").strip()
+        raise SystemExit(f"Command failed (exit {exc.returncode}): {exc.cmd}\n{detail}") from None
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
 
 
 if __name__ == "__main__":
